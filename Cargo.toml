@@ -1,0 +1,32 @@
+[package]
+name = "mini-tokio"
+version = "0.1.0"
+edition = "2021"
+description = "从零手写的 Rust 异步运行时，与 tokio 底层原理一致"
+authors = ["Mini-Tokio Developer"]
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/example/mini-tokio"
+homepage = "https://github.com/example/mini-tokio"
+keywords = ["async", "runtime", "tokio", "learning", "educational"]
+categories = ["asynchronous", "concurrency"]
+
+[[bin]]
+name = "mini_tokio"
+path = "src/main.rs"
+
+# 纯 std 实现，无任何外部依赖
+# 这证明了异步运行时的核心机制只需要标准库就能实现
+[dependencies]
+
+[[example]]
+name = "01_concurrent_downloads"
+path = "examples/01_concurrent_downloads.rs"
+
+[[example]]
+name = "02_producer_consumer"
+path = "examples/02_producer_consumer.rs"
+
+[[example]]
+name = "03_simple_web_server"
+path = "examples/03_simple_web_server.rs"
