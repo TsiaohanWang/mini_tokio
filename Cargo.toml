@@ -19,6 +19,24 @@ path = "src/main.rs"
 # 这证明了异步运行时的核心机制只需要标准库就能实现
 [dependencies]
 
+# 基准测试依赖（可选，仅用于基准测试）
+tokio = { version = "1.0", features = ["full"], optional = true }
+criterion = { version = "0.5", optional = true }
+rand = { version = "0.8", optional = true }
+chrono = { version = "0.4", optional = true }
+
+# 基准测试优化配置
+[profile.bench]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = 'abort'
+
+# 基准测试特性
+[features]
+default = []
+benchmarks = ["tokio", "criterion", "rand", "chrono"]
+
 [[example]]
 name = "01_concurrent_downloads"
 path = "examples/01_concurrent_downloads.rs"
@@ -30,3 +48,9 @@ path = "examples/02_producer_consumer.rs"
 [[example]]
 name = "03_simple_web_server"
 path = "examples/03_simple_web_server.rs"
+
+# 基准测试目标
+[[bench]]
+name = "async_benchmarks"
+harness = false
+required-features = ["benchmarks"]

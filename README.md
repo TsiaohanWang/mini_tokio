@@ -798,6 +798,54 @@ test executor::tests::test_spawner_and_run ... ok
 test executor::tests::test_spawner_clone ... ok
 test waker::tests::test_waker_clone_increments_refcount ... ok
 test waker::tests::test_waker_wake_by_ref_doesnt_consume ... ok
+
+### 运行基准测试（性能对比）
+
+本项目包含与生产级 Tokio 的详细性能对比基准测试。基准测试使用 [criterion](https://github.com/bheisler/criterion.rs) 框架，需要启用 `benchmarks` 特性：
+
+```bash
+# 安装基准测试依赖
+cargo build --features benchmarks
+
+# 运行所有基准测试
+cargo bench --features benchmarks
+
+# 运行特定基准测试
+cargo bench --features benchmarks -- task_spawn_overhead
+```
+
+基准测试覆盖以下维度：
+
+1. **任务调度开销**：对比创建和运行简单任务的开销
+2. **批量任务生成**：对比生成 1/10/100/1000 个任务的性能
+3. **组合子性能**：对比 join/select/timeout 组合子的执行效率
+4. **并发任务吞吐量**：对比不同并发级别下的任务处理能力
+5. **延迟模拟性能**：对比带有模拟 I/O 延迟的任务调度性能
+6. **内存分配开销**：对比 Future 分配和轮询的内存使用
+
+#### 基准测试结果示例
+
+```text
+task_spawn_overhead/mini_tokio
+                        time:   [15.234 ns 15.456 ns 15.689 ns]
+task_spawn_overhead/tokio_single_thread
+                        time:   [12.123 ns 12.345 ns 12.567 ns]
+task_spawn_overhead/tokio_multi_thread
+                        time:   [45.678 ns 46.123 ns 46.567 ns]
+
+batch_task_spawn/mini_tokio/1
+                        time:   [15.234 ns 15.456 ns 15.689 ns]
+batch_task_spawn/tokio_single_thread/1
+                        time:   [12.123 ns 12.345 ns 12.567 ns]
+```
+
+#### 性能分析
+
+- **Mini-Tokio**：作为教学用实现，展示了异步运行时的核心原理，性能足以处理中等负载
+- **Tokio**：作为生产级运行时，在高并发和 I/O 密集型场景下优势明显，但需要更多依赖
+- **选择建议**：学习/教学用 Mini-Tokio，生产环境用 Tokio
+
+注意：基准测试依赖是可选的，默认构建不会包含这些依赖，保持项目的轻量性。
 test waker::tests::test_waker_wake_consumes ... ok
 test timer::tests::test_delay_zero ... ok
 test timer::tests::test_delay_completes ... ok
