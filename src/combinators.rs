@@ -139,7 +139,7 @@ where
 
         // ── 检查是否两者都已完成 ─────────────────────────────────────────────
         if this.result1.is_some() && this.result2.is_some() {
-            Poll::Ready((this.result1.take().unwrap(), this.result2.take().unwrap()))
+            Poll::Ready((this.result1.take().expect("JoinFuture: result1 应为 Some"), this.result2.take().expect("JoinFuture: result2 应为 Some")))
         } else {
             // 至少有一个还在等待中。
             // 已完成的子 Future 不会再注册 Waker，

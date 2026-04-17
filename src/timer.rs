@@ -169,7 +169,7 @@ impl Future for Delay {
         // `Delay` 只包含 Instant 和 Arc<Mutex<...>>，两者都是 Unpin，
         // 因此可以安全地使用 get_mut() 而无需 unsafe。
         // （Pin 对 Delay 本身没有额外约束，约束在 BoxFuture 层面已经处理了）
-        let mut state = self.shared.lock().unwrap();
+        let mut state = self.shared.lock().expect("Delay 共享状态的互斥锁已被中毒");
 
         // ── 快速路径：定时器已完成 ────────────────────────────────────────
         //
@@ -223,7 +223,7 @@ impl Future for Delay {
                 }
 
                 // ② 获取锁，修改共享状态
-                let mut state = shared.lock().unwrap();
+                let mut state = shared.lock().expect("Delay 后台线程的互斥锁已被中毒");
                 state.completed = true;
 
                 // ③ 取出 Waker

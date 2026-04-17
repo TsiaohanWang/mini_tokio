@@ -152,7 +152,7 @@ impl Task {
         let mut cx = Context::from_waker(&waker);
 
         // 3. 锁定 future 字段并尝试 poll
-        let mut future_slot = self.future.lock().unwrap();
+        let mut future_slot = self.future.lock().expect("任务 future 字段的互斥锁已被中毒");
 
         // 4. take() 将 Option<BoxFuture> 中的 Future 取出（置为 None）。
         //    这样做的好处：在 poll 期间，future 字段是 None，

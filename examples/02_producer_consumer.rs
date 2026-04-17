@@ -9,6 +9,7 @@
 //! 5. 优雅关闭和资源清理
 
 use mini_tokio::combinators::{join, yield_now};
+#[allow(unused_imports)]
 use mini_tokio::executor::{block_on, MiniTokio, Spawner};
 use mini_tokio::timer::Delay;
 use std::collections::VecDeque;

@@ -8,7 +8,7 @@
 
 use mini_tokio::executor::MiniTokio;
 use mini_tokio::timer::Delay;
-use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -18,15 +18,19 @@ use std::time::{Duration, Instant};
 
 #[derive(Debug, Clone)]
 struct HttpRequest {
+    #[allow(dead_code)]
     client_id: usize,
     path: String,
+    #[allow(dead_code)]
     method: String,
 }
 
 #[derive(Debug, Clone)]
 struct HttpResponse {
     status_code: u16,
+    #[allow(dead_code)]
     body: String,
+    #[allow(dead_code)]
     processing_time_ms: u64,
 }
 
